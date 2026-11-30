@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects — Jonathan Azbell</title>
+  <meta name="description" content="In-depth write-ups of Jonathan Azbell's engineering projects.">
+  <meta property="og:title" content="Projects — Jonathan Azbell">
+  <meta property="og:description" content="In-depth write-ups of Jonathan Azbell's engineering projects.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">Jonathan Azbell</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="experience.html">Experience</a></li>
+        <li><a href="portfolio.html" aria-current="page">Portfolio</a></li>
+        <li><a href="resume.html">Resume</a></li>
+        <li><a href="photography.html">Photography</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="wrap">
+        <p class="muted"><a href="portfolio.html">&larr; Back to Portfolio</a></p>
+        <h1>Projects</h1>
+        <p class="lead">A closer look at how each project works, what I built, and what I learned along the way.</p>
+        <nav class="project-index" aria-label="Projects on this page">
+          <ul>
+            <li><a href="#connect-four">Minimax Connect Four Board</a></li>
+            <li><a href="#camera-trigger">Long-Range Camera Trigger</a></li>
+            <li><a href="#vga-rj45">VGA-to-RJ45 Converter Board</a></li>
+            <li><a href="#cat-laser">Remote-Controlled Cat Laser</a></li>
+          </ul>
+        </nav>
+      </div>
+    </section>
+
+    <section class="project" id="connect-four">
+      <div class="wrap">
+        <h2>Minimax Connect Four Board</h2>
+        <p class="tools">C++ · Arduino Uno · Altium Designer · PCB design · 3D printing · August 2026</p>
+        <p>An electronic Connect Four board that plays against you. A grid of 42 addressable RGB LEDs, seven columns by six rows, shows the pieces. Physical controls let you pick a column, and an Arduino Uno decides the computer's reply with a minimax search.</p>
+
+        <figure class="project-figure">
+          <a href="images/connect-four-pcb.png"><img src="images/connect-four-pcb.png" alt="3D render of the Connect Four circuit board in Altium Designer: a seven-by-six grid of RGB LEDs, each with a capacitor, connected in a snaking chain" width="1270" height="986" loading="lazy"></a>
+          <figcaption>3D view of the custom PCB in Altium Designer. The 42 LEDs are wired in one continuous chain that snakes up and down the columns.</figcaption>
+        </figure>
+
+        <h3>The game AI</h3>
+        <p>The computer player uses a minimax algorithm written in C++. It looks several moves ahead, scores each possible board position, and chooses the move that leaves its opponent with the worst best-case outcome. Alpha-beta pruning skips branches that can't change the final decision, which keeps the search fast enough to run on the Uno's small processor and memory.</p>
+
+        <h3>The circuit board</h3>
+        <p>I owned the hardware from start to finish in Altium Designer: schematic capture, component selection, footprint assignment, board layout, and routing. Each LED has its own capacitor beside it, and the data line runs through every LED in a single chain, so the Uno can control all 42 from one pin.</p>
+
+        <h3>Challenges</h3>
+        <ul>
+          <li><strong>Alignment:</strong> the LEDs had to line up precisely with the game grid so each one sits behind its slot.</li>
+          <li><strong>Current draw:</strong> 42 RGB LEDs can draw a lot of current when many are lit at once, so the power design had to account for the worst case.</li>
+          <li><strong>Circuit protection:</strong> designing protection into the circuit to keep the LEDs and the microcontroller safe.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="project" id="camera-trigger">
+      <div class="wrap">
+        <h2>Long-Range Camera Trigger</h2>
+        <p class="tools">C++ · ESP32 · LoRa · Altium Designer · 3D printing · Git · August 2026</p>
+        <p>A wireless system that focuses and fires a camera from up to 10 km away. It uses ESP32 microcontrollers paired with LoRa radios, which can cover long distances on very little power.</p>
+        <p>I programmed the UART link between each ESP32 and its radio module and wrote the software that sends and receives the focus and shutter commands. I then integrated the microcontrollers, radios, and camera interface into a 3D-printed enclosure to make a complete working system.</p>
+      </div>
+    </section>
+
+    <section class="project" id="vga-rj45">
+      <div class="wrap">
+        <h2>VGA-to-RJ45 Converter Board</h2>
+        <p class="tools">Altium Designer · PCB design · CU Boulder Sounding Rocket Lab</p>
+        <p>A custom PCB for the avionics team at CU Boulder's Sounding Rocket Lab that converts VGA connections to RJ45.</p>
+        <p>The main challenge was signal integrity. I routed the signals as differential pairs and matched their lengths so the two halves of each pair arrive at the same time, keeping the signals clean between connectors.</p>
+      </div>
+    </section>
+
+    <section class="project" id="cat-laser">
+      <div class="wrap">
+        <h2>Remote-Controlled Cat Laser</h2>
+        <p class="tools">Arduino · 3D printing</p>
+        <p>A remote-controlled laser toy for cats. I designed a 3D-printed housing around the electronics and programmed motion limits so the mechanism can't drive itself past its range and break.</p>
+        <p>The biggest challenges were getting the printed casing to fit the hardware and tuning those motion limits.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="experience.html">Experience</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="resume.html">Resume</a></li>
+        <li><a href="photography.html">Photography</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <p>&copy; <span id="year">2026</span> Jonathan Azbell</p>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

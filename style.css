@@ -155,3 +155,13 @@ section + section { border-top: 1px solid var(--line); }
   background: var(--surface);
 }
 .pdf-frame p { padding: 1.5rem; }
+
+/* ---------- Project write-ups (projects.html) ---------- */
+.project-index ul { list-style: none; padding: 0; margin: 1.5rem 0 0; display: flex; flex-wrap: wrap; gap: .6rem 1.6rem; }
+.project h3 { margin-top: 2rem; }
+.project ul { max-width: 65ch; padding-left: 1.1rem; }
+.project li { margin-bottom: .5rem; }
+.tools { color: var(--muted); font-size: .92rem; }
+.project-figure { margin: 2rem 0; }
+.project-figure img { width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--line); }
+.project-figure figcaption { font-size: .88rem; color: var(--muted); padding-top: .5rem; max-width: 65ch; }
