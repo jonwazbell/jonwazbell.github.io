@@ -165,3 +165,35 @@ section + section { border-top: 1px solid var(--line); }
 .project-figure { margin: 2rem 0; }
 .project-figure img { width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--line); }
 .project-figure figcaption { font-size: .88rem; color: var(--muted); padding-top: .5rem; max-width: 65ch; }
+
+/* ---------- Photography: banner, category tabs, category cards ---------- */
+.photo-banner img {
+  width: 100%; height: auto;
+  aspect-ratio: 4 / 1; min-height: 180px; max-height: 420px;
+  object-fit: cover; background: var(--surface);
+}
+.photo-tabs ul { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.5rem 0 0; padding: 0; }
+.photo-tabs a {
+  display: inline-block; padding: .35rem .95rem; border: 1px solid var(--line); border-radius: 999px;
+  color: var(--muted); text-decoration: none; font-size: .92rem;
+}
+.photo-tabs a:hover { color: var(--ink); border-color: var(--muted); }
+.photo-tabs a[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .photo-tabs a[aria-current="page"] { color: #101214; } }
+
+.photo-cats { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; margin-top: 2rem; }
+.photo-cat { position: relative; display: block; border-radius: 6px; overflow: hidden; color: #fff; text-decoration: none; }
+.photo-cat img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--surface); transition: transform .3s ease; }
+.photo-cat:hover img { transform: scale(1.03); }
+.photo-cat-text {
+  position: absolute; inset: auto 0 0 0; padding: 2.5rem 1rem .9rem;
+  background: linear-gradient(transparent, rgba(0,0,0,.65));
+  display: flex; justify-content: space-between; align-items: baseline;
+}
+.photo-cat-text strong { font-family: var(--serif); font-weight: 500; font-size: 1.4rem; }
+.photo-cat-text span { font-size: .88rem; opacity: .9; }
+.photo-cat:hover { color: #fff; }
+
+.crumb { font-size: .9rem; color: var(--muted); margin-bottom: .6rem; }
+.crumb a { color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { .photo-cat img { transition: none; } }
